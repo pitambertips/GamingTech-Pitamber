@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Date Converter - GamingTech Pitamber</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Age Converter Main Container */
+        #age-converter-wrapper {
+            max-width: 600px;
+            width: 100%;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color: #333;
+            box-sizing: border-box;
+        }
+        #age-converter-wrapper h1 {
+            color: #28a745; /* Green */
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        #age-converter-wrapper .sub-header {
+            color: #007bff; /* Blue */
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        #age-converter-wrapper .time-date-container {
+            display: flex;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #007bff; /* Blue */
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        #age-converter-wrapper .input-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        #age-converter-wrapper .input-label {
+            font-weight: bold;
+            width: 30%;
+            color: #333;
+        }
+        #age-converter-wrapper .dropdown-box {
+            width: 68%;
+            position: relative;
+        }
+        #age-converter-wrapper .dropdown-btn {
+            width: 100%;
+            padding: 10px;
+            background: #e9ecef;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        #age-converter-wrapper .dropdown-btn::after {
+            content: '▼';
+            font-size: 12px;
+        }
+        #age-converter-wrapper .dropdown-list {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            max-height: 200px;
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            z-index: 100;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+        }
+        #age-converter-wrapper .dropdown-list.active {
+            display: block;
+        }
+        #age-converter-wrapper .checkmark-header {
+            position: sticky;
+            top: 0;
+            background: #28a745;
+            color: #fff;
+            text-align: right;
+            padding: 5px 10px;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 101;
+        }
+        #age-converter-wrapper .list-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            font-size: 14px;
+        }
+        #age-converter-wrapper .list-item:hover {
+            background: #f1f1f1;
+        }
+        #age-converter-wrapper .list-item input[type="radio"] {
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+        #age-converter-wrapper .typing-box {
+            display: none;
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #007bff;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        #age-converter-wrapper .typing-box.show {
+            display: block;
+        }
+        #age-converter-wrapper .convert-btn {
+            width: 100%;
+            padding: 12px;
+            background: #28a745; /* Green */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        #age-converter-wrapper .convert-btn:hover {
+            background: #218838;
+        }
+        #age-converter-wrapper .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            text-align: center;
+        }
+        #age-converter-wrapper .result-box p {
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        #age-converter-wrapper .result-box .result-text {
+            color: #007bff; /* Blue */
+            font-size: 20px;
+        }
+
+        /* Footer Section for Blog Link */
+        .blog-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+            max-width: 600px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .blog-footer a {
+            color: #28a745;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .blog-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Age Converter Main Container -->
+    <div id="age-converter-wrapper">
+        <!-- Headers -->
+        <h1>Welcome to Age Converter</h1>
+        <div class="sub-header">You can calculate your age in this post below</div>
+
+        <!-- Time and Date -->
+        <div class="time-date-container">
+            <div id="live-time">Current Time: --:--:--</div>
+            <div id="live-date">Current Date: --</div>
+        </div>
+
+        <!-- Year Input -->
+        <div class="input-group">
+            <div class="input-label">Year:</div>
+            <div class="dropdown-box">
+                <div class="dropdown-btn" onclick="toggleDropdown('year-list')">Select Year</div>
+                <div class="dropdown-list" id="year-list">
+                    <div class="checkmark-header" onclick="toggleDropdown('year-list')">✔</div>
+                    <div id="year-options-container"></div>
+                </div>
+                <!-- Typing Box for Year -->
+                <input type="number" id="year-typing-box" class="typing-box" placeholder="Type Year here..." oninput="manualYearInput(this.value)">
+            </div>
+        </div>
+
+        <!-- Month Input -->
+        <div class="input-group">
+            <div class="input-label">Month:</div>
+            <div class="dropdown-box">
+                <div class="dropdown-btn" onclick="toggleDropdown('month-list')">Select Month</div>
+                <div class="dropdown-list" id="month-list">
+                    <div class="checkmark-header" onclick="toggleDropdown('month-list')">✔</div>
+                    <div id="month-options-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day Input -->
+        <div class="input-group">
+            <div class="input-label">Day:</div>
+            <div class="dropdown-box">
+                <div class="dropdown-btn" onclick="toggleDropdown('day-list')">Select Day</div>
+                <div class="dropdown-list" id="day-list">
+                    <div class="checkmark-header" onclick="toggleDropdown('day-list')">✔</div>
+                    <div id="day-options-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Convert Button -->
+        <button class="convert-btn" onclick="calculateAge()">Convert</button>
+
+        <!-- Result -->
+        <div class="result-box" id="result-box" style="display: none;">
+            <p>Your Age is:</p>
+            <p class="result-text" id="result-text">0 Years, 0 Months, 0 Days</p>
+        </div>
+    </div>
+
+    <!-- Blog Post URL Footer -->
+    <div class="blog-footer">
+        <p>Want to read more tutorials like this? Visit our blog post:</p>
+        <p id="blog-post-link-container">Loading link...</p>
+    </div>
+
+    <script>
+        // --- Age Converter Logic ---
+        let selectedYear = null;
+        let selectedMonth = null;
+        let selectedDay = null;
+        
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+        // Live Time and Date Update
+        function updateTime() {
+            const now = new Date();
+            
+            // Time
+            const timeString = now.toLocaleTimeString('en-US', { hour12: false });
+            document.getElementById('live-time').innerText = "Current Time: " + timeString;
+            
+            // Date (Day, Month, Year format)
+            const day = now.getDate();
+            const month = months[now.getMonth()];
+            const year = now.getFullYear();
+            document.getElementById('live-date').innerText = "Current Date: " + day + ", " + month + ", " + year;
+        }
+        setInterval(updateTime, 1000);
+        updateTime(); 
+
+        // Toggle Dropdowns
+        function toggleDropdown(id) {
+            const lists = document.querySelectorAll('.dropdown-list');
+            lists.forEach(list => {
+                if (list.id !== id) list.classList.remove('active');
+            });
+            document.getElementById(id).classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.dropdown-box')) {
+                document.querySelectorAll('.dropdown-list').forEach(list => {
+                    list.classList.remove('active');
+                });
+            }
+        });
+
+        // Generate Years (Current year back to 120 years)
+        const yearContainer = document.getElementById('year-options-container');
+        const currentYear = new Date().getFullYear();
+        for (let i = currentYear; i >= currentYear - 120; i--) {
+            yearContainer.innerHTML += `
+                <div class="list-item">
+                    <span>${i}</span>
+                    <input type="radio" name="yearRadio" value="${i}" onclick="selectYear(${i}, this)">
+                </div>
+            `;
+        }
+
+        // Generate Months
+        const monthContainer = document.getElementById('month-options-container');
+        for (let i = 0; i < 12; i++) {
+            monthContainer.innerHTML += `
+                <div class="list-item">
+                    <span>${months[i]}</span>
+                    <input type="radio" name="monthRadio" value="${i}" onclick="selectMonth(${i}, '${months[i]}', this)">
+                </div>
+            `;
+        }
+
+        // Select Year Function
+        function selectYear(year, radioBtn) {
+            selectedYear = year;
+            document.querySelectorAll('input[name="yearRadio"]').forEach(rb => rb.checked = false);
+            radioBtn.checked = true;
+            
+            const typingBox = document.getElementById('year-typing-box');
+            typingBox.classList.add('show');
+            typingBox.value = year;
+            
+            radioBtn.closest('.dropdown-box').querySelector('.dropdown-btn').innerText = year;
+            document.getElementById('year-list').classList.remove('active');
+            generateDays();
+        }
+
+        // Manual Year Input Function
+        function manualYearInput(val) {
+            if(val.length === 4) {
+                selectedYear = parseInt(val);
+                document.querySelectorAll('input[name="yearRadio"]').forEach(rb => rb.checked = false);
+                const radio = document.querySelector(`input[name="yearRadio"][value="${val}"]`);
+                if(radio) radio.checked = true;
+                document.querySelector('.dropdown-box .dropdown-btn').innerText = val;
+                generateDays();
+            }
+        }
+
+        // Select Month Function
+        function selectMonth(monthIndex, monthName, radioBtn) {
+            selectedMonth = monthIndex;
+            document.querySelectorAll('input[name="monthRadio"]').forEach(rb => rb.checked = false);
+            radioBtn.checked = true;
+            
+            radioBtn.closest('.dropdown-box').querySelector('.dropdown-btn').innerText = monthName;
+            document.getElementById('month-list').classList.remove('active');
+            generateDays();
+        }
+
+        // Generate Days based on Year and Month
+        function generateDays() {
+            const dayContainer = document.getElementById('day-options-container');
+            dayContainer.innerHTML = ''; 
+            
+            let daysInMonth = 31; 
+            if (selectedYear !== null && selectedMonth !== null) {
+                daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+            }
+            
+            for (let i = 1; i <= daysInMonth; i++) {
+                dayContainer.innerHTML += `
+                    <div class="list-item">
+                        <span>${i}</span>
+                        <input type="radio" name="dayRadio" value="${i}" onclick="selectDay(${i}, this)">
+                    </div>
+                `;
+            }
+            if(selectedDay > daysInMonth) {
+                selectedDay = null;
+                document.querySelectorAll('.dropdown-box')[2].querySelector('.dropdown-btn').innerText = 'Select Day';
+            }
+        }
+        
+        generateDays();
+
+        // Select Day Function
+        function selectDay(day, radioBtn) {
+            selectedDay = day;
+            document.querySelectorAll('input[name="dayRadio"]').forEach(rb => rb.checked = false);
+            radioBtn.checked = true;
+            
+            radioBtn.closest('.dropdown-box').querySelector('.dropdown-btn').innerText = day;
+            document.getElementById('day-list').classList.remove('active');
+        }
+
+        // Calculate Age
+        function calculateAge() {
+            const resultBox = document.getElementById('result-box');
+            const resultText = document.getElementById('result-text');
+            
+            const typedYearVal = document.getElementById('year-typing-box').value;
+            let finalYear = typedYearVal ? parseInt(typedYearVal) : selectedYear;
+
+            if (!finalYear || selectedMonth === null || selectedDay === null) {
+                alert("Please select Year, Month, and Day properly.");
+                return;
+            }
+
+            const today = new Date();
+            const birthDate = new Date(finalYear, selectedMonth, selectedDay);
+
+            if (birthDate > today) {
+                alert("Date of birth cannot be in the future!");
+                return;
+            }
+
+            let ageYears = today.getFullYear() - birthDate.getFullYear();
+            let ageMonths = today.getMonth() - birthDate.getMonth();
+            let ageDays = today.getDate() - birthDate.getDate();
+
+            if (ageDays < 0) {
+                ageMonths--;
+                const prevMonthDate = new Date(today.getFullYear(), today.getMonth(), 0);
+                ageDays += prevMonthDate.getDate();
+            }
+
+            if (ageMonths < 0) {
+                ageYears--;
+                ageMonths += 12;
+            }
+
+            resultText.innerText = `${ageYears} Years, ${ageMonths} Months, ${ageDays} Days`;
+            resultBox.style.display = 'block';
+        }
+
+        // --- Blog Post URL Script ---
+        document.addEventListener('DOMContentLoaded', function() {
+            // यहाँ आफ्नो वास्तविक ब्लगर पोस्टको URL राख्नुहोस्
+            const blogPostUrl = 'https://gamingtech-pitamber.blogspot.com/2026/12/english-date-converter-age-calculator.html'; 
+            
+            const linkContainer = document.getElementById('blog-post-link-container');
+            if (linkContainer) {
+                linkContainer.innerHTML = `<a href="${blogPostUrl}" target="_blank">Click here to read the full post on GamingTech Pitamber</a>`;
+            }
+        });
+    </script>
+
+</body>
+</html>
